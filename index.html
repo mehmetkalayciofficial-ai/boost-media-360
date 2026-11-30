@@ -1062,8 +1062,8 @@
     }
 
     /* ═══════════ REFERANSLAR — güncel liste (web + instagram) ═══════════ */
-    .bmr-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 36px; }
-    @media (min-width: 640px) { .bmr-stats { gap: 20px; } }
+    .bmr-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 36px; }
+    @media (min-width: 640px) { .bmr-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; } }
     .bmr-stat {
       border: 1px solid rgba(14,206,206,0.14); border-radius: 16px; padding: 18px 10px 16px; text-align: center;
       background: linear-gradient(160deg, rgba(14,206,206,0.05) 0%, rgba(14,206,206,0.01) 100%);
@@ -1111,7 +1111,19 @@
     .bmr-arrow { width: 12px; height: 12px; flex: none; color: #3d5557; transition: color 0.2s ease, transform 0.2s ease; }
     .bmr-item:hover .bmr-url { color: #9ab0b2; }
     .bmr-item:hover .bmr-arrow { color: #0ecece; transform: translate(1px, -1px); }
-    @media (max-width: 380px) { .bmr-tab { padding: 9px 13px; } }
+    #bmr-app .bmr-cols { columns: auto; display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
+    @media (min-width: 640px) { #bmr-app .bmr-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (min-width: 1024px) { #bmr-app .bmr-cols { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    #bmr-app .bmr-group { margin-bottom: 0; }
+    .bmr-app-ic { width: 40px; height: 40px; flex: none; display: inline-flex; align-items: center; justify-content: center;
+      border-radius: 11px; border: 1px solid rgba(14,206,206,0.22); background: rgba(14,206,206,0.07); color: #0ecece; }
+    .bmr-app-ic svg { width: 20px; height: 20px; }
+    @media (max-width: 639px) {
+      .bmr-tabs { display: flex; width: 100%; }
+      .bmr-tab { flex: 1 1 0; min-width: 0; justify-content: center; gap: 6px; padding: 9px 8px; font-size: 0.8rem; }
+      .bmr-tab svg { display: none; }
+    }
+    @media (max-width: 400px) { .bmr-n { display: none; } }
   </style>
 </head>
 
@@ -1842,16 +1854,18 @@
       </p>
     </div>
 
-    <!-- Güncel referans listesi (Kasım 2026) -->
+    <!-- Güncel referans listesi (Aralık 2026) -->
     <div class="bmr-stats">
-      <div class="bmr-stat"><b>26</b><span>Web Sitesi</span></div>
+      <div class="bmr-stat"><b>33</b><span>Web Sitesi</span></div>
       <div class="bmr-stat"><b>24</b><span>Instagram Markası</span></div>
-      <div class="bmr-stat"><b>15</b><span>Farklı Sektörde Web Projesi</span></div>
+      <div class="bmr-stat"><b>2</b><span>Mobil Uygulama</span></div>
+      <div class="bmr-stat"><b>18</b><span>Farklı Sektörde Web Projesi</span></div>
     </div>
 
     <div class="bmr-tabs" role="tablist">
-      <button type="button" role="tab" class="bmr-tab" id="bmr-tab-web" aria-controls="bmr-web" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span>Web Siteleri</span><span class="bmr-n">26</span></button>
+      <button type="button" role="tab" class="bmr-tab" id="bmr-tab-web" aria-controls="bmr-web" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span>Web Siteleri</span><span class="bmr-n">33</span></button>
       <button type="button" role="tab" class="bmr-tab" id="bmr-tab-ig" aria-controls="bmr-ig" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor"/></svg><span>Instagram</span><span class="bmr-n">24</span></button>
+      <button type="button" role="tab" class="bmr-tab" id="bmr-tab-app" aria-controls="bmr-app" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg><span>Uygulamalar</span><span class="bmr-n">2</span></button>
     </div>
 
     <div class="bmr-panel" id="bmr-web" role="tabpanel" aria-labelledby="bmr-tab-web">
@@ -1875,6 +1889,7 @@
           <a class="bmr-item" href="https://valuebrandofficial.com" target="_blank" rel="noopener"><span class="bmr-txt"><span class="bmr-name">Value Brand</span><span class="bmr-url">valuebrandofficial.com</span></span><svg class="bmr-arrow" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M4 2.5h5.5V8M9.5 2.5 2.5 9.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           <a class="bmr-item" href="https://myarjajeans.com" target="_blank" rel="noopener"><span class="bmr-txt"><span class="bmr-name">My Arja Jeans</span><span class="bmr-url">myarjajeans.com</span></span><svg class="bmr-arrow" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M4 2.5h5.5V8M9.5 2.5 2.5 9.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           <a class="bmr-item" href="https://izmirim-giyim.vercel.app" target="_blank" rel="noopener"><span class="bmr-txt"><span class="bmr-name">İzmirim Giyim Outlet</span><span class="bmr-url">izmirim-giyim.vercel.app</span></span><svg class="bmr-arrow" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M4 2.5h5.5V8M9.5 2.5 2.5 9.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a class="bmr-item" href="https://cixcenter.com" target="_blank" rel="noopener"><span class="bmr-txt"><span class="bmr-name">Cix Center</span><span class="bmr-url">cixcenter.com</span></span><svg class="bmr-arrow" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M4 2.5h5.5V8M9.5 2.5 2.5 9.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
         <div class="bmr-group">
           <div class="bmr-sector">Eğitim Kurumları</div>
@@ -1899,10 +1914,25 @@
         <div class="bmr-group">
           <div class="bmr-sector">Turizm &amp; Konaklama</div>
           <a class="bmr-item" href="https://guzelvadi.com" target="_blank" rel="noopener"><span class="bmr-txt"><span class="bmr-name">Güzel Vadi Termal</span><span class="bmr-url">guzelvadi.com</span></span><svg class="bmr-arrow" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M4 2.5h5.5V8M9.5 2.5 2.5 9.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a class="bmr-item" href="https://www.bodrumnuithotel.com" target="_blank" rel="noopener"><span class="bmr-txt"><span class="bmr-name">Hotel Bleu Nuit Bodrum</span><span class="bmr-url">bodrumnuithotel.com</span></span><svg class="bmr-arrow" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M4 2.5h5.5V8M9.5 2.5 2.5 9.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a class="bmr-item" href="https://joy-resort-bodrum.netlify.app" target="_blank" rel="noopener"><span class="bmr-txt"><span class="bmr-name">Joy Resort Bodrum</span><span class="bmr-url">joy-resort-bodrum.netlify.app</span></span><svg class="bmr-arrow" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M4 2.5h5.5V8M9.5 2.5 2.5 9.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+        <div class="bmr-group">
+          <div class="bmr-sector">İnşaat, Yalıtım &amp; Tadilat</div>
+          <a class="bmr-item" href="https://www.polimeraplus.com" target="_blank" rel="noopener"><span class="bmr-txt"><span class="bmr-name">Polimera Plus</span><span class="bmr-url">polimeraplus.com</span></span><svg class="bmr-arrow" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M4 2.5h5.5V8M9.5 2.5 2.5 9.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+        <div class="bmr-group">
+          <div class="bmr-sector">Klima &amp; Teknik Servis</div>
+          <a class="bmr-item" href="https://www.klimatisteknik.com" target="_blank" rel="noopener"><span class="bmr-txt"><span class="bmr-name">Klimatis Teknik</span><span class="bmr-url">klimatisteknik.com</span></span><svg class="bmr-arrow" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M4 2.5h5.5V8M9.5 2.5 2.5 9.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+        <div class="bmr-group">
+          <div class="bmr-sector">Elektronik &amp; Televizyon</div>
+          <a class="bmr-item" href="https://nettvpremium.com" target="_blank" rel="noopener"><span class="bmr-txt"><span class="bmr-name">Net Premium</span><span class="bmr-url">nettvpremium.com</span></span><svg class="bmr-arrow" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M4 2.5h5.5V8M9.5 2.5 2.5 9.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
         <div class="bmr-group">
           <div class="bmr-sector">Organizasyon &amp; Etkinlik</div>
           <a class="bmr-item" href="https://neselianlarorganizasyon.com" target="_blank" rel="noopener"><span class="bmr-txt"><span class="bmr-name">Neşeli Anlar Organizasyon</span><span class="bmr-url">neselianlarorganizasyon.com</span></span><svg class="bmr-arrow" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M4 2.5h5.5V8M9.5 2.5 2.5 9.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a class="bmr-item" href="https://www.ilmaevents.com" target="_blank" rel="noopener"><span class="bmr-txt"><span class="bmr-name">ILMA Events</span><span class="bmr-url">ilmaevents.com</span></span><svg class="bmr-arrow" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M4 2.5h5.5V8M9.5 2.5 2.5 9.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
         <div class="bmr-group">
           <div class="bmr-sector">Saat &amp; Aksesuar</div>
@@ -1984,6 +2014,20 @@
           <a class="bmr-item" href="https://www.instagram.com/klimatisteknikk/" target="_blank" rel="noopener"><span class="bmr-txt"><span class="bmr-name">Klimatist Teknik</span><span class="bmr-url">@klimatisteknikk</span></span><svg class="bmr-arrow" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M4 2.5h5.5V8M9.5 2.5 2.5 9.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           <a class="bmr-item" href="https://www.instagram.com/ecotecpharmailacsanayi/" target="_blank" rel="noopener"><span class="bmr-txt"><span class="bmr-name">Ecotec Pharma İlaç San.</span><span class="bmr-url">@ecotecpharmailacsanayi</span></span><svg class="bmr-arrow" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M4 2.5h5.5V8M9.5 2.5 2.5 9.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           <a class="bmr-item" href="https://www.instagram.com/euroasien.de/" target="_blank" rel="noopener"><span class="bmr-txt"><span class="bmr-name">Euroasien (Almanya)</span><span class="bmr-url">@euroasien.de</span></span><svg class="bmr-arrow" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M4 2.5h5.5V8M9.5 2.5 2.5 9.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="bmr-panel" id="bmr-app" role="tabpanel" aria-labelledby="bmr-tab-app" hidden>
+      <p class="bmr-note">App Store'da yayında olan mobil uygulamalarımız. İndirmek için tıklayın.</p>
+      <div class="bmr-cols">
+        <div class="bmr-group">
+          <div class="bmr-sector">Günlük &amp; Kişisel Gelişim</div>
+          <a class="bmr-item" href="https://apps.apple.com/tr/app/yakamoz-diary-dream-journal/id6824697411" target="_blank" rel="noopener"><span class="bmr-app-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></span><span class="bmr-txt"><span class="bmr-name">Yakamoz · Günlük &amp; Rüya Defteri</span><span class="bmr-url">App Store · iOS</span></span><svg class="bmr-arrow" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M4 2.5h5.5V8M9.5 2.5 2.5 9.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+        <div class="bmr-group">
+          <div class="bmr-sector">E-Ticaret · Erkek Giyim</div>
+          <a class="bmr-item" href="https://apps.apple.com/tr/app/cix-center/id6834839007" target="_blank" rel="noopener"><span class="bmr-app-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7.5h12l-1 13H7l-1-13z"/><path d="M9 7.5V6a3 3 0 0 1 6 0v1.5"/></svg></span><span class="bmr-txt"><span class="bmr-name">Cix Center · Erkek Giyim Mağazası</span><span class="bmr-url">App Store · iOS</span></span><svg class="bmr-arrow" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M4 2.5h5.5V8M9.5 2.5 2.5 9.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
       </div>
     </div>
@@ -3585,6 +3629,16 @@
       "Avrupadent Diş Kliniği":"Avrupadent Dental Clinic",
       "Avis Araç Kiralama":"Avis Car Rental",
       "Euroasien (Almanya)":"Euroasien (Germany)",
+      "Mobil Uygulama":"Mobile Apps",
+      "Uygulamalar":"Apps",
+      "App Store'da yayında olan mobil uygulamalarımız. İndirmek için tıklayın.":"Our mobile apps, live on the App Store. Click to download.",
+      "Günlük & Kişisel Gelişim":"Journaling & Wellbeing",
+      "E-Ticaret · Erkek Giyim":"E-Commerce · Menswear",
+      "Yakamoz · Günlük & Rüya Defteri":"Yakamoz · Diary & Dream Journal",
+      "Cix Center · Erkek Giyim Mağazası":"Cix Center · Menswear Store",
+      "İnşaat, Yalıtım & Tadilat":"Construction, Insulation & Renovation",
+      "Klima & Teknik Servis":"Air Conditioning & Technical Service",
+      "Elektronik & Televizyon":"Electronics & TV",
       "Sosyal medyayı":"Turn social media",
       "bir marka aracına":"into a powerful",
       "dönüştürün.":"brand tool.",
@@ -3824,6 +3878,16 @@
       "Avrupadent Diş Kliniği":"Clínica Dental Avrupadent",
       "Avis Araç Kiralama":"Avis Alquiler de Coches",
       "Euroasien (Almanya)":"Euroasien (Alemania)",
+      "Mobil Uygulama":"Apps Móviles",
+      "Uygulamalar":"Aplicaciones",
+      "App Store'da yayında olan mobil uygulamalarımız. İndirmek için tıklayın.":"Nuestras apps móviles, publicadas en el App Store. Haz clic para descargar.",
+      "Günlük & Kişisel Gelişim":"Diario y Bienestar",
+      "E-Ticaret · Erkek Giyim":"E-Commerce · Moda Masculina",
+      "Yakamoz · Günlük & Rüya Defteri":"Yakamoz · Diario y Sueños",
+      "Cix Center · Erkek Giyim Mağazası":"Cix Center · Tienda de Moda Masculina",
+      "İnşaat, Yalıtım & Tadilat":"Construcción, Aislamiento y Reformas",
+      "Klima & Teknik Servis":"Climatización y Servicio Técnico",
+      "Elektronik & Televizyon":"Electrónica y Televisores",
       "Sosyal medyayı":"Convierte las redes",
       "bir marka aracına":"sociales en una",
       "dönüştürün.":"herramienta de marca.",
